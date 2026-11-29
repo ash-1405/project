@@ -28,6 +28,7 @@ pipeline {
 				
 						steps {
 								sh 'sudo cp target/LoginWebApp.war /mnt/servers/apache-tomcat-11.0.29/webapps'
+								echo 'war deployed'
 						}
 				}
 		}
