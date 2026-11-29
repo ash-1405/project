@@ -20,7 +20,7 @@ pipeline {
 				
 						steps {
 								sh 'sudo rm -rf /root/.m2/repository'
-								sh 'sudo mvn clean build'
+								sh 'sudo mvn clean package'
 							}
 				}
 				
