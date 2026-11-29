@@ -10,19 +10,8 @@ pipeline {
 		environment {
         				MAVEN = '/mnt/build-tool/apache-maven-3.10.2/bin'
     				}
-
-		options {
-				skipDeafultCheckout(true)
-		}
 			
 		stages {
-
-			   stage ('clean-wsp') {
-
-						steps {
-								deleteDir()
-						}
-				}
 		
 				stage ('git-clone') {
 					
