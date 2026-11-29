@@ -7,9 +7,9 @@ pipeline {
 				}
 			}
 	
-		environment {
-        				PATH+MAVEN = '/mnt/build-tool/apache-maven-3.10.2/bin'
-    				}
+		tools {
+			     maven 'apache-maven-3.10.2'
+			 }
 	
 		stages {
 		
