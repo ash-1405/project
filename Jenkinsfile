@@ -12,6 +12,13 @@ pipeline {
     				}
 			
 		stages {
+
+			    stage ('clean-wsp') {
+
+						steps {
+								deleteDir()
+						}
+				}
 		
 				stage ('git-clone') {
 					
