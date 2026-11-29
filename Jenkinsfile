@@ -1,47 +1,34 @@
-4qgrweadsvx
 pipeline {
-agent {
-label {
-		label "built-in-project"
-		customWorkspace "/data/project-myapp"
-		
-		}
-		}
-		
-	stages {
-		
-		stage ('CLEAN_OLD_M2') {
-			
-			steps {
-				sh "rm -rf /home/saccount/.m2/repository"
-				
-			}
-			
-		}
-	
-		stage ('MAVEN_BUILD') {
-		
-			steps {
-						
-						sh "mvn clean package"
-			
-			}
-			
-		
-		}
-		
-		stage ('COPY_WAR_TO_Server'){
-		
-				steps {
-						
-						sh "scp -r target/LoginWebApp.war saccount@10.0.2.51:/data/project/wars"
 
-						}
-				
+		agent {
+				label {
+						label 'slave-2'
+						customWorkspace '/mnt/deploy'
 				}
-	
-	
-	
-	}
+			}
+			
+		stages {
 		
+				stage ('git-clone') {
+					
+						steps {
+								sh 'sudo git clone https://github.com/ash-1405/project.git'
+						}
+				}
+				
+				stage ('mvn-build') {
+				
+						steps {
+								sh 'sudo rm -rf /root/.m2/repository'
+								sh 'sudo mvn clean build'
+							}
+				}
+				
+				stage ('deploy') {
+				
+						steps {
+								sh 'sudo cp target/LoginWebApp.war /mnt/servers/apache-tomcat-11.0.29/webapps'
+						}
+				}
+		}
 }
