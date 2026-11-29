@@ -12,20 +12,13 @@ pipeline {
     				}
 	
 		stages {
-
-				stage ('clean-wsp') {
-
-						steps {
-								deleteDir()
-						}
-				}
 		
-				stage ('git-clone') {
+			//	stage ('git-clone') {
 					
-						steps {
-								sh 'sudo git clone https://github.com/ash-1405/project.git'
-						}
-				}
+				//		steps {
+				//				sh 'sudo git clone https://github.com/ash-1405/project.git'
+				//		}
+			//	}
 				
 				stage ('mvn-build') {
 				
