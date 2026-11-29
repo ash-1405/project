@@ -13,18 +13,18 @@ pipeline {
 	
 		stages {
 		
-				stage ('git-clone') {
+				//stage ('git-clone') {
 					
-						steps {
-								sh 'sudo git clone https://github.com/ash-1405/project.git'
-						}
-			}
+					//	steps {
+					//			sh 'sudo git clone https://github.com/ash-1405/project.git'
+					//	}
+			//}
 				
 				stage ('mvn-build') {
 				
 						steps {
 								sh 'sudo rm -rf /root/.m2/repository'
-								sh 'sudo mvn clean package'
+								sh 'mvn clean package'
 							}
 				}
 				
