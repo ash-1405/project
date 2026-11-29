@@ -2,33 +2,19 @@ pipeline {
 
 		agent {
 				label {
-						label 'slave-1'
+						label 'built-in'
 						customWorkspace '/mnt/deploy'
 				}
 			}
 			
 		stages {
 		
-				stage ('git-clone') {
+				stage ('test') {
 					
 						steps {
-								sh 'sudo git clone https://github.com/ash-1405/project.git'
+								echo 'Hello this is master'
 						}
 				}
 				
-				stage ('mvn-build') {
-				
-						steps {
-								sh 'sudo rm -rf /root/.m2/repository'
-								sh 'sudo mvn clean build'
-							}
-				}
-				
-				stage ('deploy') {
-				
-						steps {
-								sh 'sudo cp target/LoginWebApp.war /mnt/servers/apache-tomcat-11.0.29/webapps'
-						}
-				}
 		}
 }
